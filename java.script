@@ -1,0 +1,32 @@
+const malianFacts = [
+  'In Mali, jollof rice is often cooked with tomatoes, peppers, and onions and served with chicken or fish.',
+  'Maafe is a classic Malian peanut stew made with vegetables, meat, or fish and served over rice.',
+  'Tô is a staple made from millet or sorghum flour and eaten with spicy sauces.',
+  'Bissap is a bright hibiscus drink flavored with mint, ginger, or vanilla.',
+  'Fufu in Mali is usually made from mashed cassava and plantains, served with rich stews.',
+  'Malian couscous is often served with vegetables and a savory sauce called sauce graine.',
+  'Ngomè is a spinach-based sauce cooked with peanuts and sometimes dried fish.',
+  'Street food like grilled fish and kebabs is popular across Mali, especially near markets.'
+];
+
+const factText = document.getElementById('fact-text');
+const factButton = document.getElementById('fact-button');
+
+function pickRandomFact() {
+  const index = Math.floor(Math.random() * malianFacts.length);
+  return malianFacts[index];
+}
+
+function showFact() {
+  factText.textContent = pickRandomFact();
+}
+
+if (factButton) {
+  factButton.addEventListener('click', showFact);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (factText) {
+    factText.textContent = 'Click the button to learn a tasty fact about Malian food.';
+  }
+});
